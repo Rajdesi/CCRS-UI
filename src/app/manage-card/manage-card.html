@@ -1,0 +1,120 @@
+<!-- 
+  <div class="table-container">
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+    <p>Loading Cards...</p>
+  </div>
+
+  <table class="table table-striped table-bordered" *ngIf="!loading && cardDetails && cardDetails.length > 0">
+    <thead>
+      <tr style="white-space: nowrap; text-align: center;">
+        <th>Select</th>
+        <th>Card Level</th>
+        <th>Card Name</th>
+        <th>Benefits</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="text-align: left;" *ngFor="let card of cardDetails">
+        <td style="text-align: center;">
+          <input type="checkbox" [(ngModel)]="card.selected">
+        </td>
+
+        <td>
+          {{ card.cardLebel }}
+        </td>
+
+        <td>
+          <span *ngIf="!card.editing">{{ card.creaditCardName }}</span>
+          <input *ngIf="card.editing" [(ngModel)]="card.creaditCardName" class="form-control">
+        </td>
+
+        <td>
+          <span *ngIf="!card.editing">{{ card.benifits }}</span>
+          <textarea *ngIf="card.editing" [(ngModel)]="card.benifits" class="form-control"></textarea>
+        </td>
+        <td style="text-align: center;">
+          <button *ngIf="!card.editing && card.selected"
+                  class="btn btn-sm btn-primary"
+                  (click)="editCard(card)">
+            Edit
+          </button>
+
+          <button *ngIf="card.editing"
+                  class="btn btn-sm btn-success"
+                  (click)="updateCard(card)">
+            Update
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+ -->
+
+ <div class="table-container">
+  <!-- 🔄 Loading Spinner -->
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading Cards...</p>
+  </div>
+
+  <table class="custom-table" *ngIf="!loading && cardDetails && cardDetails.length > 0">
+    <thead>
+      <tr>
+        <th>Select</th>
+        <th>Card Level</th>
+        <th>Card Name</th>
+        <th>Benefits</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let card of cardDetails">
+        <!-- ✅ Checkbox -->
+        <td class="center-cell">
+          <input type="checkbox" [(ngModel)]="card.selected" />
+        </td>
+
+        <!-- ✅ Card Level -->
+        <td>{{ card.cardLebel }}</td>
+
+        <!-- ✅ Card Name -->
+        <td>
+          <span *ngIf="!card.editing">{{ card.creaditCardName }}</span>
+          <input *ngIf="card.editing" [(ngModel)]="card.creaditCardName" class="form-control edit-input" />
+        </td>
+
+        <!-- ✅ Benefits -->
+        <td>
+          <span *ngIf="!card.editing">{{ card.benifits }}</span>
+          <textarea *ngIf="card.editing" [(ngModel)]="card.benifits" class="form-control edit-textarea"></textarea>
+        </td>
+
+        <!-- ✅ Edit / Update Buttons -->
+        <td class="center-cell">
+          <button *ngIf="!card.editing && card.selected" class="btn btn-edit" (click)="editCard(card)">
+            Edit
+          </button>
+
+          <button *ngIf="card.editing" class="btn btn-update" (click)="updateCard(card)">
+            Update
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ✅ Popup Modal -->
+<div class="popup-overlay" *ngIf="showPopup">
+  <div class="popup-box">
+    <h3>{{ popupTitle }}</h3>
+    <p>{{ popupMessage }}</p>
+    <button class="popup-btn" (click)="closePopup()">OK</button>
+  </div>
+</div>
+
+

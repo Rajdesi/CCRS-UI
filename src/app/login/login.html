@@ -1,0 +1,74 @@
+<!-- <div class="login-container">
+  <div class="login-box">
+    <h2 class="title">Login</h2>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="Username">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.form.valid" class="btn-login">
+        Login
+      </button>
+
+      <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
+    </form>
+  </div>
+</div> -->
+
+
+<div class="login-container">
+  <div class="login-box">
+    <h2 class="title">Login</h2>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.form.valid" class="btn-login">
+        Login
+      </button>
+
+      <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
+    </form>
+  </div>
+</div>
